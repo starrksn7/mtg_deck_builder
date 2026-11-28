@@ -41,10 +41,6 @@ export function SingleDeck() {
     const [bannedCardNames, setBannedCardNames] = useState([]);
     const [bannedList, setBannedList] = useState([]);
     const foundBannedCards = [];
-    console.log("XXXXXXXXXXX")
-    console.log(bannedCardNames)
-    console.log(bannedList)
-    console.log("XXXXXXXXXXX")
 
     const groupedCards = useMemo(() => {
         return groupCardsByType(cardList);
