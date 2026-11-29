@@ -343,14 +343,14 @@ export const groupCardsByType = (cards) => {
             typeCategory = 'Instants';
         } else if (card.type.includes('Sorcery')) {
             typeCategory = 'Sorceries';
-        } else if (card.type.includes('Artifact')) {
-            typeCategory = 'Artifacts';
+        } else if (card.type.includes('Land')) {
+            typeCategory = 'Lands';
         } else if (card.type.includes('Enchantment')) {
             typeCategory = 'Enchantments';
         } else if (card.type.includes('Planeswalker')) {
             typeCategory = 'Planeswalkers';
-        } else if (card.type.includes('Land')) {
-            typeCategory = 'Lands';
+        } else if (card.type.includes('Artifact')) {
+            typeCategory = 'Artifacts';
         } else {
             typeCategory = 'Other';
         }
