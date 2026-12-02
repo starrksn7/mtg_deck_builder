@@ -96,6 +96,7 @@ export function SingleDeck() {
     'Sorceries',
     'Artifacts',
     'Planeswalkers',
+    'Battles',
     'Lands'
     ];
 

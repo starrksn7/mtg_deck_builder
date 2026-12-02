@@ -351,6 +351,8 @@ export const groupCardsByType = (cards) => {
             typeCategory = 'Planeswalkers';
         } else if (card.type.includes('Artifact')) {
             typeCategory = 'Artifacts';
+        } else if (card.type.includes('Battle')) {
+            typeCategory = 'Battles'; 
         } else {
             typeCategory = 'Other';
         }
