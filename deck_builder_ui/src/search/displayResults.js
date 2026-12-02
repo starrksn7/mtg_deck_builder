@@ -1,5 +1,5 @@
 import React, {useState, useEffect} from "react"
-import { createCardObject } from "../helperFunctions"
+import { createCardObject, normalizeColorIdentity } from "../helperFunctions"
 import { useNavigate } from "react-router-dom"
 import '../css/createModal.css'
 import api from "../api/axios"
@@ -48,10 +48,14 @@ export const DisplayResults = ({searchResults, setIsError}) => {
             const partnerColorIdentity = selectedCard.color_identity;
             const combinedColorIdentity = `{${[
                 ...new Set([
-                    ...cardObject.colorIdentity.replace(/[{}]/g, "").split(",").filter(Boolean),
-                    ...partnerColorIdentity
+                    ...normalizeColorIdentity(cardObject.colorIdentity),
+                    ...normalizeColorIdentity(partnerColorIdentity)
                 ])
             ].join(",")}}`;
+            console.log("XXXXXXXX")
+            console.log(combinedColorIdentity)
+            console.log("XXXXXXXX")
+
             const requestBody = {
                 deckId: responseId,
                 deckName: deckName,

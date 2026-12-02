@@ -86,7 +86,6 @@ export function SingleDeck() {
     useEffect(() => {
         if (commander) setHasRulebreaker(commander.oracleText.includes('Rulebreaker'));
     }, [commander])
-    
 
     const renderOrder = [
     'Commander',

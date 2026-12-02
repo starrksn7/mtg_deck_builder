@@ -421,3 +421,15 @@ export const getLostImage = () => {
 
     return images[index];
 }
+
+export const normalizeColorIdentity = (colorIdentity) => {
+    if (Array.isArray(colorIdentity)) {
+        return colorIdentity;
+    }
+
+    if (typeof colorIdentity === "string") {
+        return colorIdentity.replace(/[{}]/g, "").split(",").filter(Boolean);
+    }
+
+    return [];
+};
