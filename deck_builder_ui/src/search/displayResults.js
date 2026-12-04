@@ -40,21 +40,18 @@ export const DisplayResults = ({searchResults, setIsError}) => {
         const responseId = res?.data
 
         if (partnerName) {
-            const partnerInfo = await api.post('/card/searchByName', { name: partnerName[1] })
-
+            const partnerResponse = await api.post('/card/searchByName', { name: partnerName[1] })
+            const partnerInfo = JSON.parse(partnerResponse.data);
             cardObject.partnerId = partnerInfo.scryfallId;
-            cardObject.partnerColorIdentity = partnerInfo.colorIdentity;
+            cardObject.partnerColorIdentity = partnerInfo.color_identity;
 
-            const partnerColorIdentity = selectedCard.color_identity;
+            const partnerColorIdentity = partnerInfo.color_identity;
             const combinedColorIdentity = `{${[
                 ...new Set([
                     ...normalizeColorIdentity(cardObject.colorIdentity),
                     ...normalizeColorIdentity(partnerColorIdentity)
                 ])
             ].join(",")}}`;
-            console.log("XXXXXXXX")
-            console.log(combinedColorIdentity)
-            console.log("XXXXXXXX")
 
             const requestBody = {
                 deckId: responseId,
