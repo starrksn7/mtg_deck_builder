@@ -19,9 +19,6 @@ public class DeckBuilderApplication {
  *       have too many cards in the request and the error message didn't display?
  *       i. adding cards that couldn't be found didnt' seem to be the problem. I found that trying to add a single card
  *          that couldn't be found did bring up the banner and did not cause the same problem as in point b.
- *    b. a kodama deck seems to be detecting a second face on a card that doesn't have one
- *    c. creating another kodama deck and choosing the partner seemed to create the deck but didn't add the partner to it
- *       this time
  * 2. create a readme with instructions
  * 3. would it be worth making this live on aws? Not sure what the cost would be or if there are free options
  *    for small usage.

@@ -162,7 +162,8 @@ public class DeckService {
         cardSearchDTO.setRarity(result.get("rarity").getAsString());
         cardSearchDTO.setGameChanger(result.get("game_changer").getAsBoolean());
 
-        if (result.has("card_faces")){
+        if (result.has("card_faces") && result.get("card_faces").isJsonArray()
+                && result.getAsJsonArray("card_faces").size() == 2){
             JsonArray faces = result.getAsJsonArray("card_faces");
             JsonObject front = faces.get(0).getAsJsonObject();
             JsonObject back = faces.get(1).getAsJsonObject();
@@ -239,6 +240,15 @@ public class DeckService {
                     colorsArray[i] = colors.get(i).getAsString();
                 }
             }
+
+            cardSearchDTO.setBackSideCardName(null);
+            cardSearchDTO.setBackSideCardType(null);
+            cardSearchDTO.setBackSideImage(null);
+            cardSearchDTO.setBackSideManaCost(null);
+            cardSearchDTO.setBackSideOracleText(null);
+            cardSearchDTO.setBackSideColors(null);
+            cardSearchDTO.setTwoCardFaces(false);
+
             cardSearchDTO.setColors(String.join(",", colorsArray));
         }
 
