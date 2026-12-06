@@ -22,5 +22,5 @@ public class DeckBuilderApplication {
  * 2. create a readme with instructions
  * 3. would it be worth making this live on aws? Not sure what the cost would be or if there are free options
  *    for small usage.
- * 4. can i add counts to the types in the single deck page
+ * 4. the alignment of card types and the cards in them could still be better
  */

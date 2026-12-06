@@ -483,12 +483,18 @@ export function SingleDeck() {
                     <div className="cards-container">
                         {renderOrder.map((type) => {
                             const cards = groupedCards[type];
+                            let cardCount;
+                            if (groupedCards[type]){
+                                cardCount = cards.reduce((total, singleCard) =>{
+                                    return total + singleCard.quantity;
+                                }, 0)
+                            }
 
                             if (!cards || cards.length === 0) return null;
 
                             return (
                                 <div key={type} className="card-group">
-                                    <h4 className="card-group-title">{type}</h4>
+                                    <h4 className="card-group-title">{type} ({cardCount})</h4>
                                         {cards.map((card, index) => (
                                             <div
                                                 key={`${card.name}-${type}`} 
