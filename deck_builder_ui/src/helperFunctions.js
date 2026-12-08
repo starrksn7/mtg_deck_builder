@@ -400,6 +400,17 @@ export function formatManaCost(card) {
     return front || back || "";
 }
 
+export function formatCardName(card) {
+    const front = card.name;
+    const back = card.backSideCardName;
+
+    if (front && back) {
+        return `${front} // ${back}`
+    }
+
+    return front || back || "";
+}
+
 export const buildCardMap = (cards) => {
     const map = new Map();
 

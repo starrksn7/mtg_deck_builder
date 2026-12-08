@@ -7,7 +7,8 @@ import {
     calculateManaCurve, 
     getRarities, 
     groupCardsByType,
-    formatManaCost
+    formatManaCost,
+    formatCardName
 } from '../helperFunctions'
 import { useParams } from 'react-router-dom';
 import '../App.css';
@@ -24,7 +25,6 @@ export function SingleDeck() {
     const [confirmingCardId, setConfirmingCardId] = useState(null);
     const [deckNotFound, setDeckNotFound] = useState(false);
     const [collectionList, setCollectionList] = useState('');
-    const [collectionTooBigError, setCollectionTooBigError] = useState(false);
     const [loading, setLoading] = useState(true);
     const [showBackSide, setShowBackSide] = useState(false);
     const [cardsNotFound, setCardsNotFound] = useState([]);
@@ -175,15 +175,7 @@ export function SingleDeck() {
         setLoading(true);
         const identifiersArray = collectionList.split(/\r?\n/).filter(line => line.trim() !== "");
 
-        if (identifiersArray.length > 75){
-            setCollectionTooBigError(true);
-            return;
-        }
-
-        setCollectionTooBigError(false);
-
         let identifiers = []
-
         identifiersArray.forEach((item) => {
             const firstSpace = item.indexOf(" ");
 
@@ -339,7 +331,6 @@ export function SingleDeck() {
     
     return (
         <div>
-            {collectionTooBigError && <div className="error">Users may only submit 75 cards at a time.</div>}
             <div className="deck-page">
                 <div className="intro">
                     <div className="deck-info">
@@ -506,7 +497,7 @@ export function SingleDeck() {
                                                         <span className="card-qty">{card.quantity}</span>
 
                                                         <span className="card-name">
-                                                            {card.name}
+                                                            {formatCardName(card)}
                                                         </span>
                                                         <span
                                                             className="card-cost"

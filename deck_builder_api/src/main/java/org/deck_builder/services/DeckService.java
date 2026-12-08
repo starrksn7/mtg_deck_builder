@@ -129,7 +129,7 @@ public class DeckService {
             jdbcCardDao.addCardToDb(card);
             deckDao.addCardToDeck(deckId, cardSearchDTO);
         }
-
+        System.out.println("finished the found cards loop");
         return notFoundCards;
     }
 
