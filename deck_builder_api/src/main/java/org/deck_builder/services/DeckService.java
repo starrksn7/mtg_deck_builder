@@ -129,11 +129,19 @@ public class DeckService {
             jdbcCardDao.addCardToDb(card);
             deckDao.addCardToDeck(deckId, cardSearchDTO);
         }
-        System.out.println("finished the found cards loop");
+
         return notFoundCards;
     }
 
-
+    /**
+     * the issue with adventures and other "double faced cards" that have both images on the front of the card is that
+     * this is not saving information correctly. There are cards with two sides, and card_faces is an array in this
+     * situation. Each side of the card has its own image. Each part of the array has it's own image info in this
+     * scenario.
+     *
+     * There are also cards that have two faces, but are on the same side of the card. These split cards, like dusk // dawn
+     * have one image and that info is not included in the entries in the card_faces array. This needs to be sorted out.
+     */
     public CardSearchDTO mapResultToCardSearchDTO(JsonObject result){
         CardSearchDTO cardSearchDTO = new CardSearchDTO();
         cardSearchDTO.setScryfallId(result.get("id") != null ? result.get("id").getAsString() : null);
