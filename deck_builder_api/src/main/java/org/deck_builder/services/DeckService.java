@@ -141,6 +141,12 @@ public class DeckService {
      *
      * There are also cards that have two faces, but are on the same side of the card. These split cards, like dusk // dawn
      * have one image and that info is not included in the entries in the card_faces array. This needs to be sorted out.
+     *
+     * how this should go:
+     *
+     * check for the image_uris in the top level, if they are there, set them and there's only one image face
+     * if there's card_faces, then set the information for front/back there
+     *
      */
     public CardSearchDTO mapResultToCardSearchDTO(JsonObject result){
         CardSearchDTO cardSearchDTO = new CardSearchDTO();
@@ -183,6 +189,11 @@ public class DeckService {
             JsonObject uris = (JsonObject) front.get("image_uris") != null ? front.get("image_uris").getAsJsonObject() : null;
             cardSearchDTO.setImageLink(uris != null ? uris.get("normal").getAsString() : "");
             cardSearchDTO.setFullArtLink(uris != null ? uris.get("art_crop").getAsString() : "");
+            if(uris == null){
+                uris = (JsonObject) result.get("image_uris") != null ? result.get("image_uris").getAsJsonObject() : null;
+                cardSearchDTO.setImageLink(uris != null ? uris.get("normal").getAsString() : "");
+                cardSearchDTO.setFullArtLink(uris != null ? uris.get("art_crop").getAsString() : "");
+            }
             cardSearchDTO.setManaCost(front.get("mana_cost") != null ? front.get("mana_cost").getAsString() : "");
             cardSearchDTO.setType(front.get("type_line").getAsString());
             String oracleText = front.get("oracle_text") != null ? front.get("oracle_text").getAsString() : "";
