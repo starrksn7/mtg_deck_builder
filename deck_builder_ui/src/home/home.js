@@ -32,7 +32,7 @@ export function Home() {
                 />
 
                 <div className="text-overlay">
-                    <h2>Welcome to BrianstorMTG</h2>
+                    <h2>Welcome to BrainstorMTG</h2>
                     <p>My commander deck building project</p>
                     <SearchBar />
                 </div>
