@@ -37,11 +37,11 @@ If a deck is not lega, due to a mismatched color identity or incorrect amount of
 #### Adding cards to a deck
 Users can also add cards to the deck by using the add collection option below the card preview. There are a variety of ways that users can add cards to the deck using this. It accepts the following formats:
 
-'''text
+```text
 black lotus
 1 black lotus
 12 black lotus
-'''
+```
 
 This function will only permit the user to add cards that are legal in commander. If a user tries to add a card to the deck that isn't legal, they will be notified with a banner at the top of the card listing. If they try to add a card that could not be found, they will also be notified by a banner message.
 
