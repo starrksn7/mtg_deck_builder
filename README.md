@@ -37,9 +37,11 @@ If a deck is not lega, due to a mismatched color identity or incorrect amount of
 #### Adding cards to a deck
 Users can also add cards to the deck by using the add collection option below the card preview. There are a variety of ways that users can add cards to the deck using this. It accepts the following formats:
 
+'''text
 black lotus
 1 black lotus
 12 black lotus
+'''
 
 This function will only permit the user to add cards that are legal in commander. If a user tries to add a card to the deck that isn't legal, they will be notified with a banner at the top of the card listing. If they try to add a card that could not be found, they will also be notified by a banner message.
 
@@ -47,6 +49,10 @@ This function will only permit the user to add cards that are legal in commander
 Users can test a sample hand with this option, it will show a random selection of 7 cards from the deck and take into account the quantity of each one, so any card that is permitted to have more than one of in the deck will be represented correctly.
 
 ## Create A Deck
+Creating a deck will allow users to search in multiple ways and provide special circumstances to create a deck with multiple commanders.
 
 ### Commander Search
+This search will bring results based on your keyword that matches possible commanders by name. You can also do a search based on colors in the commanders' color identity. This will return every legal commander in the selected colors for the user to browse.
+
 ### Creating a deck with a second commander
+If the user selects a commander that permits a second commander to be added, such as when one commander has "Choose a background" or "Partner", they will be sent to a second screen before the deck is created. There they will be able to pick another commander that matches the criteria from the first depending on the keyword used. For example, if the commander has "Choose a background" the new screen will show options for backgrounds. The same goes for partner and the variations of partner that make this more limited, like "Partner-friends forever" or "Partner-Father and son". In the case of "Partner with", since that keyword names a singl card the original commander can partner with, the partner is automatically added. So, if a user selects Alisaie Leveilleur as their commander, then Alphinaud Leveilleur will automatically be added to the deck and the color identity of the deck will reflect the second commander's color identity.
