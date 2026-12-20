@@ -12,6 +12,13 @@ This page features a general card search and display of the top ten most popular
 ### General Search
 This feature appears in a number of places, but is front and center here. This returns general results based on the name of the cards. 
 
+Any results that are returned by this search that are banned in commander will have a banned label appear over the card.
+
+#### Single Cards
+If a user selects one of the cards from the general search, if the results return only one card, or if the search is an exact match to a single card, the user is redirected to a single card page.
+
+That page displays the cards image, rulings and other card information. It will also have a banned label over the card if it is not banned in commmander. There will also be a Game Changer label that appears in the card information if the card is on the game changer list.
+
 #### Example
 A search like "doc" would return any card with that term in it, like "Doctor Doom" or "Dockside Extortionist", but will also return results like "Frilled Oculus".
 
@@ -30,7 +37,7 @@ Then there's the deck list itself. This separates the cards into categories by t
 
 Cards also include a price, which is pulled from scryfall, so it displays their most up to date price for that specific card.
 
-Users can preview the card by hovering on it, and if they wish to delete it there's an option to do that.
+Users can preview the card by hovering on it, and if they wish to delete it there's an option to do that. If the card is on the Game Changers list, a small ribbon will appear in the top left hand corner of the preview with a "GC" label.
 
 If a deck is not lega, due to a mismatched color identity or incorrect amount of cards in the deck, the user will be notified by a banner at the top of card listing.
 
