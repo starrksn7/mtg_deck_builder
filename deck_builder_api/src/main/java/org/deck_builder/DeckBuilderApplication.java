@@ -16,5 +16,4 @@ public class DeckBuilderApplication {
 /** Tasks to complete
  * 1. would it be worth making this live on aws? Not sure what the cost would be or if there are free options
  *    for small usage.
- * 2. the alignment of card types and the cards in them could still be better in the single deck screen
  */
