@@ -14,6 +14,9 @@ public class DeckBuilderApplication {
 }
 
 /** Tasks to complete
- * 1. would it be worth making this live on aws? Not sure what the cost would be or if there are free options
- *    for small usage.
+ *
+ *  As of the end of 2026, I am considering this complete. At this time, I do not have any ideas for more improvements or
+ *  changes. In the future, I can revisit this and decide if it's something that I want to make live on an actual website,
+ *  but as of now, I'm stopping active work on this project.
+ *
  */
